@@ -142,6 +142,22 @@ await writeFile(
     "/",
   ),
 );
+const experiments = `<header class="global-header"><a href="/">axiom.</a><nav><a href="/studio">Studio</a><a href="/architecture">Architecture</a></nav></header>
+<main id="main" class="experiments-page"><div class="experiment-header"><div>
+<p class="eyebrow">EXPERIMENTS / MEASURE, THEN UNDERSTAND</p>
+<h1>The machine,<br/><em>under observation.</em></h1>
+<p>How does a stack-based virtual machine behave as program complexity increases? Axiom runs a controlled set of programs on your own machine. After two warm-up runs, it measures ten samples per program and reports the median, minimum and maximum times.</p>
+<p>Enable JavaScript to run the benchmarks and export your results.</p>
+</div></div></main>`;
+await writeFile(
+  new URL("../dist/experiments.html", import.meta.url),
+  metadata(
+    template.replace('<div id="root"></div>', `<div id="root">${experiments}</div>`),
+    "Experiments",
+    "Run Axiom compiler and stack virtual machine benchmarks locally. Compare program timings and export the measurements as JSON.",
+    "/experiments",
+  ),
+);
 if (origin) {
   await writeFile(
     new URL("../dist/sitemap.xml", import.meta.url),
@@ -153,5 +169,5 @@ if (origin) {
   );
 }
 console.log(
-  `Prerendered homepage and ${articles.length} documentation routes.${origin ? " Canonical URLs and sitemap generated." : " Set VITE_SITE_URL to generate canonical URLs and sitemap for your domain."}`,
+  `Prerendered homepage, course, experiments and ${articles.length} documentation routes.${origin ? " Canonical URLs and sitemap generated." : " Set VITE_SITE_URL to generate canonical URLs and sitemap for your domain."}`,
 );

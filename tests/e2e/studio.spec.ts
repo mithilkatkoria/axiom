@@ -313,11 +313,12 @@ for (const width of [375, 768, 1280, 1440])
   });
 
 test("production documentation remains readable without JavaScript", async ({
+  baseURL,
   browser,
 }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
-    baseURL: "http://127.0.0.1:5178",
+    baseURL,
   });
   try {
     const page = await context.newPage();
@@ -337,6 +338,12 @@ test("production documentation remains readable without JavaScript", async ({
         title + " | Axiom",
       );
     }
+    const experiments = await page.goto("/experiments");
+    expect(experiments?.status()).toBe(200);
+    await expect(page).toHaveTitle("Experiments | Axiom");
+    await expect(
+      page.getByRole("heading", { name: "The machine, under observation." }),
+    ).toBeVisible();
     await page.goto("/");
     await expect(
       page.getByRole("heading", { name: "The language, in motion." }),

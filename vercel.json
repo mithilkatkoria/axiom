@@ -6,10 +6,6 @@
     {
       "source": "/studio",
       "destination": "/"
-    },
-    {
-      "source": "/experiments",
-      "destination": "/"
     }
   ],
   "cleanUrls": true
